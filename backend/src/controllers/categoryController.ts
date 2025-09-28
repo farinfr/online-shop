@@ -188,8 +188,9 @@ export const deleteCategory = async (req: Request, res: Response) => {
 export const getCategoryTree = async (req: Request, res: Response) => {
   try {
     const categoryRepository = AppDataSource.getRepository(Category);
-    const tree = await categoryRepository.findTrees({
+    const tree = await categoryRepository.find({
       where: { isActive: true },
+      relations: ['children', 'parent'],
     });
 
     res.json({

@@ -99,11 +99,9 @@ export const login = async (req: Request, res: Response) => {
       });
     }
 
-    const token = jwt.sign(
-      { userId: user.id, email: user.email, role: user.role },
-      process.env.JWT_SECRET!,
-      { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
-    );
+    const payload = { userId: user.id, email: user.email, role: user.role };
+    const secret = process.env.JWT_SECRET || 'fallback-secret';
+    const token = jwt.sign(payload, secret, { expiresIn: '7d' });
 
     // Remove password from response
     const { password: _, ...userWithoutPassword } = user;

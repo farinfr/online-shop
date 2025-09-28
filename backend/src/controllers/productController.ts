@@ -149,7 +149,7 @@ export const createProduct = async (req: Request, res: Response) => {
       name,
       description,
       price: parseFloat(price),
-      originalPrice: originalPrice ? parseFloat(originalPrice) : null,
+      originalPrice: originalPrice ? parseFloat(originalPrice) : undefined,
       stock: parseInt(stock),
       images,
       specifications,
