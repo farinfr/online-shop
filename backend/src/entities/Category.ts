@@ -5,15 +5,13 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
   OneToMany,
-  Tree,
-  TreeChildren,
-  TreeParent,
+  ManyToOne,
+  JoinColumn,
 } from 'typeorm';
 import { IsNotEmpty, MinLength } from 'class-validator';
 import { Product } from './Product';
 
 @Entity('categories')
-@Tree('nested-set')
 export class Category {
   @PrimaryGeneratedColumn()
   id: number;
@@ -38,10 +36,11 @@ export class Category {
   @UpdateDateColumn()
   updatedAt: Date;
 
-  @TreeChildren()
+  @OneToMany(() => Category, (category) => category.parent)
   children: Category[];
 
-  @TreeParent()
+  @ManyToOne(() => Category, (category) => category.children, { nullable: true })
+  @JoinColumn({ name: 'parentId' })
   parent: Category;
 
   @OneToMany(() => Product, (product) => product.category)

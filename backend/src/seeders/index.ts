@@ -39,12 +39,14 @@ async function seedDatabase() {
 async function clearDatabase() {
   console.log('Clearing existing data...');
   
-  const entities = [Payment, OrderItem, Order, Review, Product, Category, User];
-  
-  for (const entity of entities) {
-    const repository = AppDataSource.getRepository(entity);
-    await repository.clear();
-  }
+  // Use raw SQL to clear tables in the correct order
+  await AppDataSource.query('DELETE FROM payments');
+  await AppDataSource.query('DELETE FROM order_items');
+  await AppDataSource.query('DELETE FROM orders');
+  await AppDataSource.query('DELETE FROM reviews');
+  await AppDataSource.query('DELETE FROM products');
+  await AppDataSource.query('DELETE FROM categories');
+  await AppDataSource.query('DELETE FROM users');
 }
 
 async function seedUsers() {
@@ -104,67 +106,56 @@ async function seedCategories() {
   
   const categoryRepository = AppDataSource.getRepository(Category);
   
-  // Create main categories
-  const electronics = categoryRepository.create({
-    name: 'Electronics',
-    description: 'Electronic devices and gadgets',
-    image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500',
-    isActive: true,
-  });
-  await categoryRepository.save(electronics);
+  // Create categories without tree structure for now
+  const categories = [
+    {
+      name: 'Electronics',
+      description: 'Electronic devices and gadgets',
+      image: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500',
+      isActive: true,
+    },
+    {
+      name: 'Clothing',
+      description: 'Fashion and apparel',
+      image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500',
+      isActive: true,
+    },
+    {
+      name: 'Home & Garden',
+      description: 'Home improvement and garden supplies',
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500',
+      isActive: true,
+    },
+    {
+      name: 'Smartphones',
+      description: 'Mobile phones and accessories',
+      image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500',
+      isActive: true,
+    },
+    {
+      name: 'Laptops',
+      description: 'Portable computers and accessories',
+      image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500',
+      isActive: true,
+    },
+    {
+      name: "Men's Clothing",
+      description: 'Clothing for men',
+      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500',
+      isActive: true,
+    },
+    {
+      name: "Women's Clothing",
+      description: 'Clothing for women',
+      image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500',
+      isActive: true,
+    },
+  ];
 
-  const clothing = categoryRepository.create({
-    name: 'Clothing',
-    description: 'Fashion and apparel',
-    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500',
-    isActive: true,
-  });
-  await categoryRepository.save(clothing);
-
-  const home = categoryRepository.create({
-    name: 'Home & Garden',
-    description: 'Home improvement and garden supplies',
-    image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500',
-    isActive: true,
-  });
-  await categoryRepository.save(home);
-
-  // Create subcategories
-  const smartphones = categoryRepository.create({
-    name: 'Smartphones',
-    description: 'Mobile phones and accessories',
-    image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500',
-    isActive: true,
-    parent: electronics,
-  });
-  await categoryRepository.save(smartphones);
-
-  const laptops = categoryRepository.create({
-    name: 'Laptops',
-    description: 'Portable computers and accessories',
-    image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500',
-    isActive: true,
-    parent: electronics,
-  });
-  await categoryRepository.save(laptops);
-
-  const mensClothing = categoryRepository.create({
-    name: "Men's Clothing",
-    description: 'Clothing for men',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500',
-    isActive: true,
-    parent: clothing,
-  });
-  await categoryRepository.save(mensClothing);
-
-  const womensClothing = categoryRepository.create({
-    name: "Women's Clothing",
-    description: 'Clothing for women',
-    image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500',
-    isActive: true,
-    parent: clothing,
-  });
-  await categoryRepository.save(womensClothing);
+  for (const categoryData of categories) {
+    const category = categoryRepository.create(categoryData);
+    await categoryRepository.save(category);
+  }
 
   console.log('Categories seeded successfully');
 }

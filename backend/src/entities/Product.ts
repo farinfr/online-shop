@@ -56,7 +56,7 @@ export class Product {
   @Column({ default: true })
   isActive: boolean;
 
-  @Column({ default: 0 })
+  @Column({ type: 'decimal', precision: 3, scale: 2, default: 0 })
   @IsNumber()
   @Min(0)
   averageRating: number;
