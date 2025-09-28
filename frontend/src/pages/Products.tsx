@@ -235,11 +235,11 @@ const Products: React.FC = () => {
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center space-x-2">
                         <span className="text-xl font-bold text-gray-900">
-                          ${product.price.toFixed(2)}
+                          ${parseFloat(product.price.toString()).toFixed(2)}
                         </span>
-                        {product.originalPrice && product.originalPrice > product.price && (
+                        {product.originalPrice && parseFloat(product.originalPrice.toString()) > parseFloat(product.price.toString()) && (
                           <span className="text-sm text-gray-500 line-through">
-                            ${product.originalPrice.toFixed(2)}
+                            ${parseFloat(product.originalPrice.toString()).toFixed(2)}
                           </span>
                         )}
                       </div>

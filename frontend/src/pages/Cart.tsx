@@ -57,7 +57,7 @@ const Cart: React.FC = () => {
                       SKU: {item.product.sku || 'N/A'}
                     </p>
                     <p className="text-lg font-bold text-primary-600">
-                      ${item.product.price.toFixed(2)}
+                      ${parseFloat(item.product.price.toString()).toFixed(2)}
                     </p>
                   </div>
                   
@@ -96,7 +96,7 @@ const Cart: React.FC = () => {
                     Stock: {item.product.stock} available
                   </span>
                   <span className="text-lg font-bold text-gray-900">
-                    ${(item.product.price * item.quantity).toFixed(2)}
+                    ${(parseFloat(item.product.price.toString()) * item.quantity).toFixed(2)}
                   </span>
                 </div>
               </div>

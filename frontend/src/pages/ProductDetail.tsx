@@ -137,15 +137,15 @@ const ProductDetail: React.FC = () => {
           <div className="mb-6">
             <div className="flex items-center space-x-4">
               <span className="text-3xl font-bold text-gray-900">
-                ${product.price.toFixed(2)}
+                ${parseFloat(product.price.toString()).toFixed(2)}
               </span>
-              {product.originalPrice && product.originalPrice > product.price && (
+              {product.originalPrice && parseFloat(product.originalPrice.toString()) > parseFloat(product.price.toString()) && (
                 <>
                   <span className="text-xl text-gray-500 line-through">
-                    ${product.originalPrice.toFixed(2)}
+                    ${parseFloat(product.originalPrice.toString()).toFixed(2)}
                   </span>
                   <span className="bg-red-100 text-red-800 text-sm font-medium px-2 py-1 rounded">
-                    {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
+                    {Math.round(((parseFloat(product.originalPrice.toString()) - parseFloat(product.price.toString())) / parseFloat(product.originalPrice.toString())) * 100)}% OFF
                   </span>
                 </>
               )}

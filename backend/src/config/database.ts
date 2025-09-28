@@ -18,7 +18,7 @@ export const AppDataSource = new DataSource({
   password: '1272547841',
   database: process.env.DB_NAME || 'online_shop',
   synchronize: process.env.NODE_ENV === 'development',
-  logging: process.env.NODE_ENV === 'development',
+  logging: false,
   entities: [User, Category, Product, Order, OrderItem, Payment, Review],
   migrations: ['src/migrations/*.ts'],
   subscribers: ['src/subscribers/*.ts'],

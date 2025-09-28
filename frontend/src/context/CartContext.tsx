@@ -83,7 +83,7 @@ export const CartProvider: React.FC<CartProviderProps> = ({ children }) => {
   };
 
   const getTotalPrice = () => {
-    return items.reduce((total, item) => total + (item.product.price * item.quantity), 0);
+    return items.reduce((total, item) => total + (parseFloat(item.product.price.toString()) * item.quantity), 0);
   };
 
   const value: CartContextType = {

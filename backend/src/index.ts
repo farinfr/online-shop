@@ -19,9 +19,9 @@ import { notFound } from './middleware/notFound';
 
 config();
 
-const app = express();
 const PORT = process.env.PORT || 3000;
-
+const app = express();
+console.log(PORT);
 // Swagger configuration
 const swaggerOptions = {
   definition: {

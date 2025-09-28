@@ -84,7 +84,7 @@ frontend/
 2. **Environment Configuration**
    Create a `.env` file in the frontend directory:
    ```env
-   REACT_APP_API_URL=http://localhost:3000/api
+   REACT_APP_API_URL=http://localhost:1/api
    ```
 
 3. **Start the development server**
